@@ -202,7 +202,7 @@ export function AuthScreen() {
                     <Input
                       id="auth-name"
                       type="text"
-                      placeholder="e.g. Pranav"
+                      placeholder="e.g. Krushang"
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
                       required
