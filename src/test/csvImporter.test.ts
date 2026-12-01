@@ -3,6 +3,7 @@ import {
   autoDetectColumnMapping,
   buildCsvImportPreview,
   buildErrorReportCsv,
+  parseCsvFileAsync,
   parseCsvText,
 } from '@/lib/csvImporter';
 import { buildDefaultInstruments, buildDefaultStrategies } from '@/services';
@@ -123,5 +124,18 @@ describe('CSV Importer, Auto-Mapping, Validation & Deduplication', () => {
     ]);
     expect(errCsv).toContain('RowNumber,Errors');
     expect(errCsv).toContain('Missing required Symbol');
+  });
+
+  it('parses uploaded CSV File asynchronously with trimmed headers without worker clone errors', async () => {
+    const csvContent = [
+      ' Symbol , Type , Volume , Open Time , Open Price ',
+      'EURUSD,Buy,0.10,2026-11-10 08:00:00,1.0800',
+    ].join('\n');
+    const file = new File([csvContent], 'trades.csv', { type: 'text/csv' });
+    const parsed = await parseCsvFileAsync(file);
+
+    expect(parsed.headers).toEqual(['Symbol', 'Type', 'Volume', 'Open Time', 'Open Price']);
+    expect(parsed.rows).toHaveLength(1);
+    expect(parsed.rows[0].Symbol).toBe('EURUSD');
   });
 });

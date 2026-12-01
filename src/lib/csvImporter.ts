@@ -241,7 +241,6 @@ export function parseCsvFileAsync(file: File): Promise<ParsedCsvData> {
     Papa.parse<Record<string, string>>(file, {
       header: true,
       skipEmptyLines: 'greedy',
-      worker: true,
       transformHeader: (h) => h.trim(),
       complete: (results) => {
         if (results.errors.length > 0 && results.data.length === 0) {
